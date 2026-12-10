@@ -19,7 +19,7 @@ export function Sidebar() {
   return <aside className="sidebar">
     <Link href="/" className="brand"><div className="brand-mark">SA</div><div><strong>Sali Al-Aitaam</strong><small>KEUANGAN SEKOLAH</small></div></Link>
     <div className="nav-caption">MENU UTAMA</div>
-    <nav>{items.map(({ href, label, icon: Icon }) => <Link key={href} href={href} className={`nav-link ${pathname === href ? "active" : ""}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span>{href === "/siswa" && <span className="nav-dot" />}</Link>)}</nav>
-    <div className="sidebar-bottom"><div className="sidebar-note"><div className="note-icon"><FileText size={17} /></div><div><strong>Butuh bantuan?</strong><p>Hubungi administrator sekolah.</p></div></div><div className="user-card"><div className="avatar">AD</div><div><strong>Administrator</strong><small>Pengelola sistem</small></div><span className="online-dot" /></div></div>
+    <nav>{items.map(({ href, label, icon: Icon }) => <Link key={href} href={href} className={`nav-link ${pathname === href ? "active" : ""}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span></Link>)}</nav>
+    <div className="sidebar-bottom"><div className="sidebar-note"><div className="note-icon"><FileText size={17} /></div><div><strong>Butuh bantuan?</strong><p>Hubungi administrator sekolah.</p></div></div></div>
   </aside>;
 }

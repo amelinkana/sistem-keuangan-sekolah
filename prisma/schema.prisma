@@ -48,6 +48,7 @@ model Student {
   updatedAt     DateTime      @updatedAt
   payments      Payment[]
   financeEntries FinanceEntry[]
+  arrearsNotifications ArrearsNotification[]
 
   @@index([name])
   @@index([level, className, status])
@@ -89,4 +90,18 @@ model FinanceEntry {
   @@index([direction, paidAt])
   @@index([studentId])
   @@index([voidedAt])
+}
+
+model ArrearsNotification {
+  id            String   @id @default(cuid())
+  studentId     String?
+  student       Student? @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  studentName   String
+  guardianPhone String
+  message       String
+  channel       String   @default("WHATSAPP")
+  sentAt        DateTime @default(now())
+
+  @@index([studentId, sentAt])
+  @@index([sentAt])
 }

@@ -24,24 +24,30 @@ enum PaymentCategory {
   OTHER
 }
 
+enum FinanceDirection {
+  INCOME
+  EXPENSE
+}
+
 model Student {
-  id           String        @id @default(cuid())
-  nis          String        @unique
-  nisn         String?       @unique
-  name         String
-  gender       String?
-  level        StudentLevel
-  className    String
-  entryDate    DateTime
-  guardianName String?
+  id            String        @id @default(cuid())
+  nis           String        @unique
+  nisn          String?       @unique
+  name          String
+  gender        String?
+  level         StudentLevel
+  className     String
+  entryDate     DateTime
+  guardianName  String?
   guardianPhone String?
-  address      String?
-  monthlyFee   Int           @default(0)
-  status       StudentStatus @default(ACTIVE)
-  endDate      DateTime?
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
-  payments     Payment[]
+  address       String?
+  monthlyFee    Int           @default(0)
+  status        StudentStatus @default(ACTIVE)
+  endDate       DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  payments      Payment[]
+  financeEntries FinanceEntry[]
 
   @@index([name])
   @@index([level, className, status])
@@ -64,4 +70,21 @@ model Payment {
 
   @@index([studentId, category, paidAt])
   @@index([paidAt])
+}
+
+model FinanceEntry {
+  id        String           @id @default(cuid())
+  receiptNo String           @unique
+  direction FinanceDirection
+  label     String
+  amount    Int
+  paidAt    DateTime         @default(now())
+  method    String           @default("TUNAI")
+  note      String?
+  studentId String?
+  student   Student?         @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  createdAt DateTime         @default(now())
+
+  @@index([direction, paidAt])
+  @@index([studentId])
 }

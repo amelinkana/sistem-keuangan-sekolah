@@ -83,8 +83,10 @@ model FinanceEntry {
   note      String?
   studentId String?
   student   Student?         @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  voidedAt  DateTime?
   createdAt DateTime         @default(now())
 
   @@index([direction, paidAt])
   @@index([studentId])
+  @@index([voidedAt])
 }

@@ -11,7 +11,7 @@ const items = [
   { href: "/transaksi", label: "Transaksi", icon: Wallet },
   { href: "/tunggakan", label: "Monitoring Tunggakan", icon: BookOpenCheck },
   { href: "/laporan", label: "Laporan", icon: ChartNoAxesCombined },
-  { href: "/pengaturan", label: "Pengaturan", icon: Settings },
+  { href: "/pengaturan", label: "Pengaturan Pengguna", icon: Settings },
 ];
 
 export function Sidebar() {
@@ -20,6 +20,6 @@ export function Sidebar() {
     <Link href="/" className="brand"><div className="brand-mark">SA</div><div><strong>Sali Al-Aitaam</strong><small>KEUANGAN SEKOLAH</small></div></Link>
     <div className="nav-caption">MENU UTAMA</div>
     <nav>{items.map(({ href, label, icon: Icon }) => <Link key={href} href={href} className={`nav-link ${pathname === href ? "active" : ""}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span></Link>)}</nav>
-    <div className="sidebar-bottom"><div className="sidebar-note"><div className="note-icon"><FileText size={17} /></div><div><strong>Butuh bantuan?</strong><p>Hubungi administrator sekolah.</p></div></div></div>
+    <div className="sidebar-bottom"><button className="sidebar-logout" onClick={async () => { await fetch("/api/auth/logout", { method: "POST" }); window.location.href = "/login"; }}>Keluar</button><div className="sidebar-note"><div className="note-icon"><FileText size={17} /></div><div><strong>Butuh bantuan?</strong><p>Hubungi administrator sekolah.</p></div></div></div>
   </aside>;
 }

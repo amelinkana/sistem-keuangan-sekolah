@@ -1,25 +1,19 @@
 # Sistem Informasi Keuangan SD dan SMP Plus Sali Al-Aitaam
 
-Aplikasi web awal untuk administrasi keuangan sekolah, dibangun dengan Next.js App Router, TypeScript, Prisma, dan SQLite. Antarmuka dashboard serta modul master siswa sudah tersedia; fitur transaksi, surat tunggakan, autentikasi dan laporan lanjutan belum termasuk dalam rilis fondasi ini.
+Aplikasi web administrasi keuangan sekolah menggunakan Next.js App Router, TypeScript, Prisma, dan SQLite.
 
 ## Menjalankan lokal
 
 1. Pasang Node.js 20.9 atau lebih baru.
-2. Salin `.env.example` menjadi `.env`.
+2. Salin `.env.example` menjadi `.env` dan ganti `AUTH_SECRET` dengan nilai acak minimal 32 karakter.
 3. Jalankan `npm install`.
-4. Jalankan `npm run db:push` untuk membuat database SQLite dari skema.
-5. Jalankan `npm run dev`, lalu buka http://localhost:3000.
+4. Jalankan `npm run db:push` untuk membuat/memperbarui skema SQLite.
+5. Jalankan `npm run dev`, buka http://localhost:3000, lalu buat akun administrator pertama.
 
 Database lokal dibuat di `prisma/dev.db` dan tidak masuk Git.
 
-## Fitur pada fondasi ini
+## Autentikasi dan peran
 
-- Dashboard dengan jumlah siswa, pemasukan, ringkasan SPP/non-SPP dan daftar tunggakan terbesar.
-- Data siswa: tambah, ubah, cari, filter, dan hapus dengan proteksi relasi transaksi.
-- Skema database SQLite untuk siswa dan transaksi pembayaran.
-- Perhitungan ringkasan tunggakan berbasis tanggal masuk hingga bulan berjalan; siswa nonaktif berhenti dihitung, dan bulan mendatang tidak dimasukkan.
-- Tata letak responsif untuk layar desktop dan ponsel.
+Aplikasi memiliki tiga peran: ADMIN dapat mengelola akun dan seluruh data, TREASURER dapat melihat serta mengubah data tetapi tidak menghapus, dan VIEWER hanya dapat membaca. Akun administrator pertama dibuat melalui layar masuk saat belum ada akun. Administrator dapat menambahkan dan menghapus akun pada menu Pengaturan Pengguna.
 
-## Catatan penting
-
-Ini adalah fondasi MVP, bukan sistem siap produksi. Autentikasi dan pembatasan hak akses, pencatatan pembayaran, ekspor/impor, PDF, audit log, backup terkelola, dan validasi operasional perlu diselesaikan sebelum dipakai dengan data pribadi/keuangan nyata. Nilai tunggakan dashboard saat ini adalah perhitungan ringkas dari `monthlyFee` dan agregat pembayaran SPP, belum menggantikan ledger kewajiban bulanan dan aturan jatuh tempo sekolah. Uji serta audit keamanan diperlukan sebelum deployment publik.
+Kata sandi di-hash dengan scrypt. Sesi ditandatangani HMAC, disimpan pada cookie HttpOnly/SameSite Strict, dan berakhir setelah 8 jam. Pastikan `AUTH_SECRET` rahasia dan berbeda untuk setiap lingkungan. Untuk produksi wajib gunakan HTTPS dan database backup.

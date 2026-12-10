@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sidebar } from "@/components/sidebar";
 import "./globals.css";
+import "./auth.css";
 
 export const metadata: Metadata = {
   title: "Sistem Keuangan | Sali Al-Aitaam",
